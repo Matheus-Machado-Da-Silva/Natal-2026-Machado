@@ -74,7 +74,7 @@ const k=await crypto.subtle.deriveKey({name:'PBKDF2',salt:b64(d.s),iterations:20
 return JSON.parse(new TextDecoder().decode(await crypto.subtle.decrypt({name:'AES-GCM',iv:b64(d.i)},k,b64(d.c))))}
 const esc=s=>s.replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 DATA.forEach((d,i)=>{const b=document.createElement('button');b.className='b';b.textContent=d.n;b.onclick=()=>ask(i);g.appendChild(b)});
-let tm;const FILES=['gian','gabriely','murilo','fran','felipe','amanda'];const START=64,END=126;
+let tm;const START=64,END=126;
 const seek=()=>{try{au.currentTime=START}catch(e){}};
 function stop(){clearInterval(tm);au.pause();seek()}
 au.addEventListener('loadedmetadata',seek);
@@ -86,7 +86,7 @@ ov.classList.add('on');const pw=document.getElementById('pw');pw.focus();
 const go=async()=>{const er=document.getElementById('er');er.textContent='';
 seek();const pl=au.play();if(pl&&pl.catch)pl.catch(()=>{});
 try{const c=pw.value.toLowerCase().replace(/[^a-z0-9]/g,'').match(/^([a-z]+)(\d+)$/);const r=await dec(d,c?c[1]+'-'+c[2]:'x');
-const u='url(fundo-'+FILES[i]+'.jpg)';bgi.style.backgroundImage=u;bgb.style.backgroundImage=u;
+const u='url(fundo.jpg)';bgi.style.backgroundImage=u;bgb.style.backgroundImage=u;
 mc.classList.remove('hide');mc.innerHTML='<p class="nm">'+esc(d.n)+'</p><div class="kj">'+esc(r.k)+'</div><div class="mn">'+esc(r.m)+'</div><div class="tx"><span id="tv" class="cur"></span><span class="h" id="th">'+esc(r.t)+'</span></div>';mc.scrollTop=0;typeIt(r.t);
 ov.classList.remove('on');msg.classList.add('on');msg.scrollTop=0;mu.textContent='🔊'}
 catch(e){stop();er.textContent=window.crypto&&crypto.subtle?'Senha incorreta.':'Abra a página por HTTPS (GitHub Pages).'}};
